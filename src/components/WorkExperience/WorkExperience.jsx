@@ -82,7 +82,7 @@ const WorkExperience = () => {
           className="text-center"
         >
           <h3 className="text-2xl font-bold mb-8 accent-text">Tools I Master</h3>
-          <div className="flex flex-wrap justify-center gap-4">
+          <div className="flex flex-wrap justify-center gap-3 sm:gap-4">
             {tools.map((tool, index) => (
               <motion.div
                 key={index}
@@ -90,12 +90,12 @@ const WorkExperience = () => {
                 whileInView={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.5, delay: 0.1 * index }}
                 viewport={{ once: true }}
-                className={`glass px-6 py-3 rounded-full hover:scale-105 transition-all duration-300 cursor-pointer group flex items-center`}
+                className={`glass px-4 sm:px-6 py-2 sm:py-3 rounded-full hover:scale-105 transition-all duration-300 cursor-pointer group flex items-center`}
               >
                 <div className={`bg-gradient-to-r ${tool.color} bg-clip-text text-transparent group-hover:text-white transition-all duration-300`}>
                   {tool.icon}
                 </div>
-                <span className={`font-medium bg-gradient-to-r ${tool.color} bg-clip-text text-transparent group-hover:text-white transition-all duration-300`}>
+                <span className={`font-medium text-sm sm:text-base bg-gradient-to-r ${tool.color} bg-clip-text text-transparent group-hover:text-white transition-all duration-300`}>
                   {tool.name}
                 </span>
               </motion.div>

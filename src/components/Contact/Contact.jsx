@@ -54,17 +54,17 @@ const Contact = () => {
           <p className="soft-text text-lg">Ready to bring your vision to life? Let's connect!</p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+        <div className="grid sm:grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 max-w-4xl mx-auto">
           {/* Contact Information */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
             viewport={{ once: true }}
-            className="glass-contact p-8"
+            className="glass-contact p-6 sm:p-8"
           >
-            <h3 className="text-2xl font-bold mb-6 accent-text">Contact Information</h3>
-            <div className="space-y-6">
+            <h3 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6 accent-text">Contact Information</h3>
+            <div className="space-y-4 sm:space-y-6">
               {contactInfo.map((item, index) => (
                 <motion.div
                   key={index}
@@ -101,10 +101,10 @@ const Contact = () => {
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
             viewport={{ once: true }}
-            className="glass-contact p-8"
+            className="glass-contact p-6 sm:p-8"
           >
-            <h3 className="text-2xl font-bold mb-6 accent-text">Follow Me</h3>
-            <div className="space-y-6">
+            <h3 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6 accent-text">Follow Me</h3>
+            <div className="space-y-4 sm:space-y-6">
               {socialLinks.map((social, index) => (
                 <motion.a
                   key={index}
@@ -136,7 +136,7 @@ const Contact = () => {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.7 }}
               viewport={{ once: true }}
-              className="mt-8 p-6 glass rounded-2xl"
+              className="mt-6 sm:mt-8 p-4 sm:p-6 glass rounded-xl sm:rounded-2xl"
             >
               <p className="soft-text text-center text-sm">
                 Drop me a message and let's discuss your next project!
