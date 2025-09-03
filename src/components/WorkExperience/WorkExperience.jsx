@@ -54,7 +54,7 @@ const WorkExperience = () => {
         >
           <p className="text-lg md:text-xl accent-text leading-relaxed mb-8">
             With over 5 years of hands-on experience, I've worked across a wide
-            range of projects including cinematic edits, YouTube videos,
+            range of projects including cinematic edits, content creation,
             Instagram reels, branded promos, and event coverage. I specialize in
             storytelling through visuals, sound, and pacing — delivering quality work.
           </p>
@@ -68,7 +68,7 @@ const WorkExperience = () => {
               className="inline-block glass px-8 py-4 rounded-full"
             >
               <span className="text-3xl font-bold gradient-text">1000+</span>
-              <span className="pearl-text ml-2">Videos Delivered</span>
+              <span className="pearl-text ml-2">Projects Delivered</span>
             </motion.div>
           </div>
         </motion.div>

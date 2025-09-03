@@ -16,25 +16,25 @@ const Navigation = () => {
   const socialLinks = [
     { 
       icon: FaInstagram, 
-      href: 'https://instagram.com/avinashsingh', 
+      href: 'https://instagram.com/avi7x._', 
       label: 'Instagram',
       color: 'hover:text-pink-400'
     },
     { 
       icon: FaTwitter, 
-      href: 'https://twitter.com/avinashsingh', 
+      href: 'https://twitter.com/avi7x_', 
       label: 'Twitter',
       color: 'hover:text-blue-400'
     },
     { 
       icon: FaEnvelope, 
-      href: 'mailto:avinash@example.com', 
+      href: 'mailto:avinashsomvanshi2003@gmail.com', 
       label: 'Email',
       color: 'hover:text-green-400'
     },
     { 
       icon: FaPhone, 
-      href: 'tel:+1234567890', 
+      href: 'tel:+917909573451', 
       label: 'Phone',
       color: 'hover:text-purple-400'
     }

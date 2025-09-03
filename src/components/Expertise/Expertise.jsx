@@ -21,7 +21,7 @@ const Expertise = () => {
         </svg>
       ),
       title: "Content Creation",
-      description: "From ideation to execution, I specialize in building content that performs — whether it's YouTube videos, Instagram Reels, or brand promos."
+      description: "From ideation to execution, I specialize in building content that performs — whether it's social media content, Instagram Reels, or brand promos."
     },
     {
       icon: (

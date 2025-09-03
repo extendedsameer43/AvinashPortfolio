@@ -1,6 +1,13 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiPlay } from 'react-icons/fi';
+// Import placeholder images
+import shortContent1 from '../../assets/images/portfolio/short-content1.png';
+import shortContent2 from '../../assets/images/portfolio/short-content2.png';
+import longContent1 from '../../assets/images/portfolio/long-content1.png';
+import longContent2 from '../../assets/images/portfolio/long-content2.png';
+import movie1 from '../../assets/images/portfolio/movie1.png';
+import movie2 from '../../assets/images/portfolio/movie2.png';
 
 const Portfolio = () => {
   const [activeTab, setActiveTab] = useState('long');
@@ -17,23 +24,49 @@ const Portfolio = () => {
     setSelectedVideo(null);
   };
 
+  // Close modal with ESC key
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape' && isVideoModalOpen) {
+        closeVideoModal();
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isVideoModalOpen]);
+
+  // Function to convert links to embeddable format
+  const getEmbeddableUrl = (url, video) => {
+    if (!url) return null;
+    
+    // Handle Instagram links
+    if (url.includes('instagram.com') && video?.instagramUrl) {
+      return video.instagramUrl;
+    }
+    
+    // Handle Google Drive links
+    const fileId = url.match(/\/d\/(.*?)\//)?.[1];
+    return fileId ? `https://drive.google.com/file/d/${fileId}/preview` : url;
+  };
+
   const portfolioData = {
     short: [
       {
         id: 1,
         title: "Short Form Content 1",
         description: "Dynamic short-form content with trending effects",
-        thumbnail: "https://drive.google.com/thumbnail?id=1n0DBdf8AwgGHIbu-SSi4b-ydZqItL0q3&sz=w400-h600",
-        videoUrl: "https://drive.google.com/file/d/1n0DBdf8AwgGHIbu-SSi4b-ydZqItL0q3/preview",
-        driveId: "1n0DBdf8AwgGHIbu-SSi4b-ydZqItL0q3"
+        thumbnail: shortContent1,
+        videoUrl: "https://drive.google.com/file/d/1vatN8jiHH_gxve5ORzyeV0cfcKcGNjvo/view"
       },
       {
         id: 2,
         title: "Short Form Content 2", 
         description: "Engaging vertical content for social media",
-        thumbnail: "https://drive.google.com/thumbnail?id=1RXarL6dHK7GfTGhYLX1k6VAgq4g1Z_SS&sz=w400-h600",
-        videoUrl: "https://drive.google.com/file/d/1RXarL6dHK7GfTGhYLX1k6VAgq4g1Z_SS/preview",
-        driveId: "1RXarL6dHK7GfTGhYLX1k6VAgq4g1Z_SS"
+        thumbnail: shortContent2,
+        videoUrl: "https://drive.google.com/file/d/1wD9wUsMrLN170QxjXhvzpU59zJiy33ow/view?usp=sharing"
       }
     ],
     long: [
@@ -41,17 +74,15 @@ const Portfolio = () => {
         id: 1,
         title: "Long Form Content 1",
         description: "Cinematic storytelling with professional editing",
-        thumbnail: "https://drive.google.com/thumbnail?id=1P1cRa7laxV0B-Yq0m7xUzOmFN44-SPKX&sz=w600-h400",
-        videoUrl: "https://drive.google.com/file/d/1P1cRa7laxV0B-Yq0m7xUzOmFN44-SPKX/preview",
-        driveId: "1P1cRa7laxV0B-Yq0m7xUzOmFN44-SPKX"
+        thumbnail: longContent1,
+        videoUrl: "https://drive.google.com/file/d/1WpFJKUWc_AqJmgbUgKlRQp8-UsfPkv65/view?usp=sharing"
       },
       {
         id: 2,
         title: "Long Form Content 2",
         description: "Engaging narrative with cinematic flow and pacing",
-        thumbnail: "https://drive.google.com/thumbnail?id=1WpFJKUWc_AqJmgbUgKlRQp8-UsfPkv65&sz=w600-h400",
-        videoUrl: "https://drive.google.com/file/d/1WpFJKUWc_AqJmgbUgKlRQp8-UsfPkv65/preview",
-        driveId: "1WpFJKUWc_AqJmgbUgKlRQp8-UsfPkv65"
+        thumbnail: longContent2,
+        videoUrl: "https://drive.google.com/file/d/1Bl8iEG7ppYsyGl5PRnhRnweBcNHzJNmD/view?usp=sharing"
       }
     ],
     movie: [
@@ -59,17 +90,16 @@ const Portfolio = () => {
         id: 1,
         title: "Cinematic Movie Edit 1",
         description: "Professional movie-style editing with dramatic pacing",
-        thumbnail: "https://via.placeholder.com/600x400/0f0f0f/ffffff?text=Movie+Edit+1",
-        videoUrl: "https://www.instagram.com/p/DNxxWeoUOwS/embed",
-        instagramUrl: "https://www.instagram.com/p/DNxxWeoUOwS/"
+        thumbnail: movie1,
+        videoUrl: "https://www.instagram.com/p/DNxxWeoUOwS/",
+        instagramUrl: "https://www.instagram.com/p/DNxxWeoUOwS/embed"
       },
       {
         id: 2,
         title: "Cinematic Movie Edit 2",
         description: "Narrative storytelling with professional color grading",
-        thumbnail: "https://via.placeholder.com/600x400/0f0f0f/ffffff?text=Movie+Edit+2",
-        videoUrl: "https://www.instagram.com/p/DLXC5uwo-8D/embed",
-        instagramUrl: "https://www.instagram.com/p/DLXC5uwo-8D/"
+        thumbnail: movie2,
+        videoUrl: "https://drive.google.com/file/d/1P1cRa7laxV0B-Yq0m7xUzOmFN44-SPKX/view?usp=drive_link"
       }
     ]
   };
@@ -117,7 +147,7 @@ const Portfolio = () => {
           ))}
         </motion.div>
 
-        {/* Video Grid */}
+        {/* Portfolio Grid */}
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}
@@ -141,14 +171,16 @@ const Portfolio = () => {
                     alt={video.title}
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <button 
-                      onClick={() => openVideoModal(video)}
-                      className="glass p-6 rounded-full hover:scale-110 transition-transform duration-300"
-                    >
-                      <FiPlay className="w-10 h-10 text-white ml-1" />
-                    </button>
-                  </div>
+                  {video.videoUrl && (
+                    <div className="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                      <button 
+                        onClick={() => openVideoModal(video)}
+                        className="w-16 h-16 bg-white/90 rounded-full flex items-center justify-center backdrop-blur-sm hover:scale-110 transition-transform duration-300"
+                      >
+                        <FiPlay className="w-6 h-6 text-black ml-1" />
+                      </button>
+                    </div>
+                  )}
                 </div>
               </motion.div>
             ))}
@@ -199,7 +231,7 @@ const Portfolio = () => {
           </motion.div>
         )}
 
-        {/* Note about dynamic content */}
+        {/* Note about portfolio content */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -208,52 +240,57 @@ const Portfolio = () => {
           className="text-center mt-10"
         >
           <p className="text-slate-400 glass px-8 py-4 rounded-full inline-block">
-            * Videos dynamically loaded from Google Drive
+            * Portfolio showcasing different content formats
           </p>
         </motion.div>
 
-        {/* Video Modal */}
-        <AnimatePresence>
-          {isVideoModalOpen && selectedVideo && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 p-4"
-              onClick={closeVideoModal}
-            >
-              <motion.div
-                initial={{ scale: 0.8, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                exit={{ scale: 0.8, opacity: 0 }}
-                className={`relative max-w-4xl w-full glass-card p-6 ${
-                  selectedVideo.instagramUrl ? 'aspect-square max-w-2xl' : 'aspect-video'
-                }`}
-                onClick={(e) => e.stopPropagation()}
-              >
-                <button
-                  onClick={closeVideoModal}
-                  className="absolute top-4 right-4 text-white hover:text-red-400 z-10 glass p-2 rounded-full transition-colors duration-200"
-                >
-                  ✕
-                </button>
-                <iframe
-                  src={selectedVideo.videoUrl}
-                  className="w-full h-full rounded-xl"
-                  title={selectedVideo.title}
-                  frameBorder="0"
-                  allow="autoplay; encrypted-media"
-                  allowFullScreen
-                  {...(selectedVideo.instagramUrl && {
-                    width: "400",
-                    height: "500"
-                  })}
-                />
-              </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </div>
+
+      {/* Video Modal */}
+      <AnimatePresence>
+        {isVideoModalOpen && selectedVideo && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 p-4"
+            onClick={closeVideoModal}
+          >
+            <motion.div
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.8, opacity: 0 }}
+              className={`relative bg-black rounded-2xl overflow-hidden ${
+                selectedVideo.instagramUrl 
+                  ? 'max-w-md w-full aspect-[4/5]'  // Instagram aspect ratio (smaller)
+                  : 'max-w-4xl w-full aspect-video'  // Regular video aspect ratio
+              }`}
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Close button */}
+              <button
+                onClick={closeVideoModal}
+                className="absolute top-4 right-4 z-10 w-10 h-10 bg-black/50 hover:bg-black/70 text-white rounded-full flex items-center justify-center transition-colors duration-200"
+              >
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+
+              {/* Video iframe */}
+              <iframe
+                src={getEmbeddableUrl(selectedVideo.videoUrl, selectedVideo)}
+                className="w-full h-full"
+                title={selectedVideo.title}
+                frameBorder="0"
+                allow="autoplay; encrypted-media"
+                allowFullScreen
+              />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
     </section>
   );
 };

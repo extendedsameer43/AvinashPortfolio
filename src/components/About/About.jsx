@@ -24,9 +24,9 @@ const About = () => {
         >
           <p className="text-lg md:text-xl accent-text leading-relaxed">
             Hey, I am a freelance video editor and content creator based in India with
-            major expertise in YouTube videos, shorts / reels editing. With 3 years of
+            major expertise in content editing, short-form content and reels editing. With 3 years of
             experience in content creation and freelancing, I have delivered 1000+
-            videos on fiction, documentaries, infotainment & various other genres.
+            projects on fiction, documentaries, infotainment & various other genres.
           </p>
         </motion.div>
       </div>
